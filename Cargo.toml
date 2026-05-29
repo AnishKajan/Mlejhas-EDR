@@ -1,0 +1,3 @@
+[workspace]
+members = ["driver", "agent", "shared"]
+resolver = "2"

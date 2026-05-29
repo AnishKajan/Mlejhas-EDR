@@ -1,0 +1,31 @@
+[tasks.default]
+alias = "build-driver"
+
+[tasks.build-driver]
+description = "Build the kernel driver (requires VS 2022 Developer environment)"
+script = [
+    "cargo build --package driver"
+]
+
+[tasks.build-driver.env]
+CARGO_BUILD_TARGET = "x86_64-pc-windows-msvc"
+
+[tasks.build-agent]
+description = "Build the userland agent"
+script = [
+    "cargo build --package agent"
+]
+
+[tasks.build-all]
+description = "Build driver and agent"
+dependencies = ["build-driver", "build-agent"]
+
+[tasks.fmt]
+description = "Format all crates"
+command = "cargo"
+args = ["fmt", "--all"]
+
+[tasks.clippy]
+description = "Lint all crates"
+command = "cargo"
+args = ["clippy", "--all"]

@@ -1,0 +1,12 @@
+target/
+*.sys
+*.pdb
+*.cer
+*.pfx
+*.cat
+*.inf
+dist/
+.env
+Thumbs.db
+.DS_Store
+*.log
